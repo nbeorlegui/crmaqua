@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* valor por defecto si el Sidebar aún no seteo la variable */
+:root { --sbw: 240px; }
+
+/* cards y sombras homogéneas */
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-card;
+  }
+}
+
+/* sombra suave usada en cards */
+@layer utilities {
+  .shadow-card {
+    box-shadow:
+      0 1px 2px 0 rgba(0,0,0,0.04),
+      0 4px 24px -6px rgba(2,12,27,0.10);
+  }
+}
+/* ——— Badges (píldoras) ——— */
+.badge {
+  @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium;
+}
+.badge--fernando { /* azul */
+  /* azul suave de fondo + texto/borde más intensos */
+  @apply bg-blue-50 text-blue-700 border-blue-200;
+}
+.badge--franco { /* naranja */
+  @apply bg-orange-50 text-orange-700 border-orange-200;
+}
+.badge--empty { /* neutro */
+  @apply bg-slate-50 text-slate-500 border-slate-200;
+}
+
+/* ——— Tabla Aqua ——— */
+.table-wrap {
+  @apply card overflow-hidden;
+}
+.table-head {
+  @apply bg-slate-50/80 text-slate-700;
+}
+.th {
+  @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide;
+}
+.td {
+  @apply px-4 py-3 text-sm text-slate-800;
+}
+.tr {
+  @apply border-b last:border-0 odd:bg-white even:bg-slate-50/40 hover:bg-blue-50/50 transition-colors;
+}
+.table-footer {
+  @apply flex items-center justify-between px-4 py-3 border-t text-sm bg-white/70;
+}
+/* Tabla un poco más compacta */
+.th { @apply px-3 py-2 text-[11px] tracking-wide; }
+.td { @apply px-3 py-2 text-[13px]; }
+
+/* Pills más pequeñas */
+.badge { @apply px-2 py-1 text-[11.5px]; }
